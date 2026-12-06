@@ -1,0 +1,21 @@
+{# One product card. It is included inside a loop that sets "item". #}
+<div class="col-6 col-md-4 col-lg-3">
+  <a href="{{ url_for('item_page', item_id=item.id) }}" class="card product-card h-100 text-decoration-none">
+    <div class="position-relative">
+      <img src="{{ first_photo(item) }}" class="card-img-top" alt="{{ item.name }}">
+      {% if item.on_sale %}<span class="badge bg-danger badge-corner">SALE</span>
+      {% elif item.is_new %}<span class="badge bg-dark badge-corner">NEW</span>{% endif %}
+      {% if not item.in_stock %}<span class="badge bg-secondary badge-corner-right">Out of stock</span>{% endif %}
+    </div>
+    <div class="card-body">
+      <small class="text-muted">{{ item.category_name or '' }}</small>
+      <h6 class="card-title text-dark mb-1">{{ item.name }}</h6>
+      {% if item.on_sale and item.sale_price %}
+        <span class="fw-bold text-danger">{{ item.sale_price|money }}</span>
+        <s class="text-muted small ms-1">{{ item.price|money }}</s>
+      {% else %}
+        <span class="fw-bold text-dark">{{ item.price|money }}</span>
+      {% endif %}
+    </div>
+  </a>
+</div>

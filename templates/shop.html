@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Shop - {{ s.store_name }}{% endblock %}
+{% block content %}
+<div class="container pt-4">
+  <h1 class="h2 mb-3">Shop</h1>
+
+  <!-- Category filter + search -->
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-12 col-md-4">
+      <select name="category" class="form-select" onchange="this.form.submit()">
+        <option value="">All categories</option>
+        {% for c in all_categories %}
+          <option value="{{ c.id }}" {% if c.id == category_id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-8 col-md-6">
+      <input type="search" name="q" value="{{ search }}" class="form-control" placeholder="Search items...">
+    </div>
+    <div class="col-4 col-md-2 d-grid"><button class="btn btn-dark">Search</button></div>
+  </form>
+
+  <div class="mb-3">
+    <a href="{{ url_for('shop') }}" class="btn btn-sm {{ 'btn-dark' if not category_id else 'btn-outline-dark' }}">All</a>
+    {% for c in all_categories %}
+      <a href="{{ url_for('shop', category=c.id) }}"
+         class="btn btn-sm {{ 'btn-dark' if c.id == category_id else 'btn-outline-dark' }}">{{ c.name }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="row g-3">
+    {% for item in items %}{% include "_card.html" %}
+    {% else %}<p class="text-muted">No items found.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

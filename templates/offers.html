@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Offers - {{ s.store_name }}{% endblock %}
+{% block content %}
+<div class="container pt-4">
+  <h1 class="h2 mb-1">Offers</h1>
+  <p class="text-muted">Current sale items. Visit us in store to try and buy.</p>
+  <div class="row g-3">
+    {% for item in items %}{% include "_card.html" %}
+    {% else %}<p class="text-muted">No offers at the moment. Check back soon!</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

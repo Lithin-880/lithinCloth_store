@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Visit Us - {{ s.store_name }}{% endblock %}
+{% block content %}
+<div class="container pt-4">
+  <h1 class="h2 mb-4">Visit us</h1>
+  <div class="row g-4">
+    <div class="col-md-5">
+      <h5><i class="bi bi-geo-alt"></i> Address</h5>
+      <p>{{ s.address }}</p>
+
+      <h5><i class="bi bi-clock"></i> Opening hours</h5>
+      <p style="white-space: pre-line;">{{ s.hours }}</p>
+
+      <h5><i class="bi bi-telephone"></i> Phone</h5>
+      <p><a href="tel:{{ s.phone }}">{{ s.phone }}</a></p>
+
+      {% if s.whatsapp %}
+      <a href="https://wa.me/{{ s.whatsapp }}" target="_blank" class="btn btn-success btn-lg">
+        <i class="bi bi-whatsapp"></i> Chat on WhatsApp</a>
+      {% endif %}
+    </div>
+    <div class="col-md-7">
+      <!-- Google map (uses the address from the store info) -->
+      <iframe class="map" loading="lazy" allowfullscreen
+        src="https://www.google.com/maps?q={{ s.address|urlencode }}&output=embed"></iframe>
+    </div>
+  </div>
+</div>
+{% endblock %}

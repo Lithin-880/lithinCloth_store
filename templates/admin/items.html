@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Admin - Items{% endblock %}
+{% block content %}
+<div class="container pt-4">
+  {% include "admin/_menu.html" %}
+  <div class="d-flex justify-content-between mb-3">
+    <h1 class="h3">Items ({{ items|length }})</h1>
+    <a href="{{ url_for('admin_item_new') }}" class="btn btn-dark">+ Add item</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for item in items %}
+        <tr>
+          <td><img src="{{ first_photo(item) }}" class="admin-thumb"></td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.category_name or '-' }}</td>
+          <td>{{ item.price|money }}{% if item.sale_price %} / <span class="text-danger">{{ item.sale_price|money }}</span>{% endif %}</td>
+          <td>
+            {% if item.in_stock %}<span class="badge bg-success">In stock</span>{% else %}<span class="badge bg-secondary">Out</span>{% endif %}
+            {% if item.is_new %}<span class="badge bg-dark">New</span>{% endif %}
+            {% if item.on_sale %}<span class="badge bg-danger">Sale</span>{% endif %}
+          </td>
+          <td class="text-end text-nowrap">
+            <a href="{{ url_for('admin_item_edit', item_id=item.id) }}" class="btn btn-sm btn-outline-dark">Edit</a>
+            <form method="post" action="{{ url_for('admin_item_delete', item_id=item.id) }}" class="d-inline"
+                  onsubmit="return confirm('Delete {{ item.name|replace("'", "") }}?')">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-muted">No items yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

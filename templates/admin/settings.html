@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Admin - Store info{% endblock %}
+{% block content %}
+<div class="container pt-4" style="max-width: 760px;">
+  {% include "admin/_menu.html" %}
+  <h1 class="h3 mb-3">Store info &amp; banner</h1>
+
+  <form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Store name</label>
+      <input name="store_name" class="form-control" value="{{ s.store_name }}" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Phone</label>
+      <input name="phone" class="form-control" value="{{ s.phone }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Welcome text (shown on the home page)</label>
+      <textarea name="welcome_text" rows="2" class="form-control">{{ s.welcome_text }}</textarea>
+    </div>
+    <div class="col-12">
+      <label class="form-label">Address (also used for the Google map)</label>
+      <input name="address" class="form-control" value="{{ s.address }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Opening hours (one line per day)</label>
+      <textarea name="hours" rows="3" class="form-control">{{ s.hours }}</textarea>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">WhatsApp number (digits only, with country code)</label>
+      <input name="whatsapp" class="form-control" placeholder="15551234567" value="{{ s.whatsapp }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Instagram link</label>
+      <input name="instagram" class="form-control" value="{{ s.instagram }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Facebook link</label>
+      <input name="facebook" class="form-control" value="{{ s.facebook }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Home page banner (leave empty to keep the current one)</label>
+      <img src="{{ url_for('static', filename='uploads/' + s.banner) }}" class="img-fluid rounded mb-2 d-block" style="max-height: 140px;">
+      <input type="file" name="banner" class="form-control" accept="image/*">
+    </div>
+    <div class="col-12"><button class="btn btn-dark">Save</button></div>
+  </form>
+</div>
+{% endblock %}

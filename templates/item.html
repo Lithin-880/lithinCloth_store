@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }} - {{ s.store_name }}{% endblock %}
+{% block content %}
+<div class="container pt-4">
+  <nav class="small mb-3"><a href="{{ url_for('shop') }}">Shop</a> / {{ item.category_name or 'Item' }}</nav>
+  <div class="row g-4">
+
+    <!-- Photos -->
+    <div class="col-md-6">
+      <img id="main-photo" src="{{ first_photo(item) }}" class="img-fluid rounded w-100" alt="{{ item.name }}">
+      {% if photo_list(item)|length > 1 %}
+      <div class="d-flex gap-2 mt-2 flex-wrap">
+        {% for p in photo_list(item) %}
+          {% set url = url_for('static', filename='uploads/' + p) %}
+          <img src="{{ url }}" class="thumb" onclick="document.getElementById('main-photo').src='{{ url }}'">
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Details -->
+    <div class="col-md-6">
+      <h1 class="h2">{{ item.name }}</h1>
+      <div class="fs-3 mb-2">
+        {% if item.on_sale and item.sale_price %}
+          <span class="fw-bold text-danger">{{ item.sale_price|money }}</span>
+          <s class="text-muted fs-5">{{ item.price|money }}</s>
+          <span class="badge bg-danger align-middle">SALE</span>
+        {% else %}
+          <span class="fw-bold">{{ item.price|money }}</span>
+        {% endif %}
+      </div>
+
+      {% if item.in_stock %}
+        <span class="badge bg-success mb-3">In stock</span>
+      {% else %}
+        <span class="badge bg-secondary mb-3">Out of stock</span>
+      {% endif %}
+
+      <p>{{ item.description }}</p>
+
+      {% if item.sizes %}
+      <p class="mb-2"><strong>Sizes:</strong>
+        {% for size in item.sizes|split %}<span class="chip">{{ size }}</span>{% endfor %}</p>
+      {% endif %}
+      {% if item.colors %}
+      <p><strong>Colors:</strong>
+        {% for color in item.colors|split %}<span class="chip">{{ color }}</span>{% endfor %}</p>
+      {% endif %}
+
+      <div class="alert alert-info mt-4">
+        <i class="bi bi-shop"></i> <strong>Visit our store to try and buy.</strong><br>
+        {{ s.address }}
+      </div>
+      <a href="{{ url_for('contact') }}" class="btn btn-dark">Opening hours &amp; map</a>
+      {% if s.whatsapp %}
+      <a href="https://wa.me/{{ s.whatsapp }}?text={{ ('Hi, is the ' ~ item.name ~ ' available?')|urlencode }}"
+         target="_blank" class="btn btn-success"><i class="bi bi-whatsapp"></i> Ask on WhatsApp</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
